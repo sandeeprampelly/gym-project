@@ -1,38 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+:root {
+  --bg-primary: #07080b;
+  --bg-elevated: #11131a;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(255, 107, 0, 0.45);
+  --accent: #ff6b00;
+  --accent-hot: #ff3b1d;
+  --text-main: #f8fafc;
+  --text-muted: #9ca3af;
+}
 
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
 }
-body{
-  font-family: "Poppins", sans-serif;
-  background-color: black;
-  color: white;
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top right, rgba(255, 77, 0, 0.08), transparent 45%),
+    var(--bg-primary);
+  color: var(--text-main);
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
-a{
+a {
   text-decoration: none;
-  color: white;
+  color: inherit;
 }
 
-.reveal{
-  opacity: 0;
-  transform: translateY(40px);
-  transition: 1s ease-in-out;
+.app-shell {
+  min-height: 100vh;
 }
-.reveal.active{
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  background: rgba(255, 107, 0, 0.12);
+  color: #ff944d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
-.footer{
-  background: black;
-  padding: 25px;
-  color: azure;
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  background: #050608;
+  padding: 36px 8%;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.footer-brand span {
+  color: #fff;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+}
+
+.membership-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.membership-dialog {
+  position: relative;
+  width: min(100%, 540px);
+  padding: 34px;
+  border: 1px solid var(--border-accent);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #151822 0%, #0d0f15 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 32px rgba(255, 107, 0, 0.18);
+}
+
+.membership-dialog h2 {
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: 1.45rem;
+}
+
+.membership-dialog > p {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.membership-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.membership-tabs button {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.membership-tabs button.active {
+  background: linear-gradient(90deg, var(--accent-hot), var(--accent));
+  color: #fff;
+}
+
+.membership-dialog .form-status {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
   text-align: center;
   font-size: 0.9rem;
+}
+
+.membership-dialog .form-status.success {
+  background: rgba(46, 204, 113, 0.14);
+  color: #86efac;
+}
+
+.membership-dialog .form-status.error {
+  background: rgba(255, 90, 90, 0.14);
+  color: #fca5a5;
+}
+
+.membership-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.membership-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.membership-dialog input,
+.membership-dialog select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  font-size: 0.93rem;
+}
+
+.membership-dialog input:focus,
+.membership-dialog select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
+}
+
+.membership-dialog select option {
+  background: #141720;
+}
+
+.membership-dialog form button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent-hot), var(--accent));
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.membership-dialog form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.35);
+}
+
+.membership-dialog form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.membership-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.membership-close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .membership-dialog {
+    padding: 28px 20px 22px;
+  }
+
+  .membership-row {
+    grid-template-columns: 1fr;
+  }
 }
