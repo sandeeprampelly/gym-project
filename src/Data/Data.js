@@ -1,7 +1,7 @@
 export const programData = [
   {
     id: 1,
-    img: "https://imgs.search.brave.com/e9NRpVMx8cIJWz1qiBixsPkNM7vUaqhnd15cr1JJkFw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMwMS5ueXQuY29t/L2ltYWdlcy8yMDIy/LzEwLzA0L3dlbGwv/U1RSRU5HVEgtVFJB/SU5JTkctQkVHSU5O/RVJTOC9TVFJFTkdU/SC1UUkFJTklORy1C/RUdJTk5FUlM4LWFy/dGljbGVMYXJnZS5q/cGc_cXVhbGl0eT03/NSZhdXRvPXdlYnAm/ZGlzYWJsZT11cHNj/YWxl",
+    img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80",
     title: "Strength Training",
     tag: "Hypertrophy & Power",
     schedule: "4–5 Days / Week",

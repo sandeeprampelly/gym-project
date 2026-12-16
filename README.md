@@ -1,17 +1,92 @@
-# IronFit Elite Gym Project
+# IronFit Elite — Gym & Body-Building Web App
 
-## Run locally
+IronFit Elite is a full-stack React + Express gym web application I built to help members explore muscle-building workouts, calculate daily nutrition targets, follow a step-by-step fitness plan, and save their progress to an account.
 
-Requirements: Node.js and MongoDB running at `mongodb://localhost:27017`.
+## What's Inside
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env` and update `MONGODB_URI` or `PORT` if needed.
-3. In one terminal, start the API with `npm run dev:api`.
-4. In another terminal, start the frontend with `npm run dev`.
+- **Register & Login (Backend Auth)**: Members can create an account, log in, stay signed in across page reloads, and save their fitness profile to the backend. Passwords are salted and hashed with Node's `scrypt`, and sessions use signed bearer tokens.
+- **Build Your Body Guide (`#BodyBuilding`)**: An interactive muscle-group map and tab selector covering **Chest & Triceps**, **Back & Biceps**, **Legs & Glutes**, and **Shoulders & Core** with recommended weekly sets, exercises, rep ranges, rest times, and form cues.
+- **5-Step Fitness Advisor (`#Advisor`)**: Pick your goal (Clean Bulk, Fat Loss, Strength, or Recomp), experience level, gym days per week, weight, height, and age to get live estimates for daily calories, protein, water intake, and BMI—plus a 5-step checklist you can check off and save.
+- **Training Programs, Trainers & Contact**: Overview of gym programs, coaching team cards, and a working contact form connected to the backend.
 
-Vite proxies `/api` requests to the API on port `3001`. The API creates the
-`ironfit` database and stores contact messages and membership signups in MongoDB.
-`GET /api/health` reports API/database availability.
+## Tech Stack
 
-The static GitHub Pages deployment only hosts the frontend; deploy the API to a
-server and configure the frontend proxy/API URL separately for production.
+- **Frontend**: React 19, Vite, plain CSS
+- **Backend**: Node.js, Express 5, Mongoose (MongoDB) with automatic local JSON file fallback (`Backend/data/store.json`) if MongoDB isn't running
+
+## Project Structure
+
+```text
+gym-project/
+├── Backend/
+│   ├── auth.js        # Password hashing (scrypt) & token signing/verification
+│   ├── server.js      # Express server & API routes
+│   └── storage.js     # MongoDB models + local JSON fallback store
+├── src/
+│   ├── components/
+│   │   ├── BodyBuilding.jsx
+│   │   ├── FitnessAdvisor.jsx
+│   │   ├── MembershipSignup.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Programs.jsx
+│   │   ├── Trainers.jsx
+│   │   ├── Contact.jsx
+│   │   └── Footer.jsx
+│   ├── Data/Data.js   # Programs, trainers, muscle splits & goal presets
+│   ├── api.js         # Frontend fetch wrapper & token storage
+│   └── App.jsx
+└── vite.config.js     # Proxies /api requests to localhost:3001
+```
+
+## Getting Started
+
+Make sure you have **Node.js** installed. Having **MongoDB** running locally at `mongodb://localhost:27017` is recommended, though the backend will automatically fall back to saving data in `Backend/data/store.json` if MongoDB isn't reachable.
+
+1. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables (optional)**
+
+   Copy `.env.example` to `.env` if you want to customize the port or MongoDB connection string:
+
+   ```env
+   MONGODB_URI=mongodb://localhost:27017/ironfit
+   PORT=3001
+   ```
+
+3. **Start the backend API**
+
+   ```bash
+   npm run dev:api
+   ```
+
+4. **Start the frontend (in a second terminal)**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open `http://localhost:5173/gym-project/` in your browser. Vite automatically forwards `/api` requests to the backend on port `3001`.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Checks API status and active storage (`mongodb` or `local-file`) |
+| `POST` | `/api/auth/register` | Creates a new member account and returns an auth token |
+| `POST` | `/api/auth/login` | Authenticates an existing member and returns an auth token |
+| `GET` | `/api/auth/me` | Returns the currently logged-in user (requires `Bearer` token) |
+| `PUT` | `/api/auth/profile` | Saves the user's fitness profile and completed advisor steps |
+| `POST` | `/api/memberships` | Saves a membership inquiry |
+| `POST` | `/api/contact` | Saves a message from the contact form |
+
+## Scripts
+
+- `npm run dev` — Start the Vite frontend dev server
+- `npm run dev:api` — Start the Express backend server
+- `npm run build` — Build the production frontend into `dist/`
+- `npm run lint` — Run `oxlint` checks

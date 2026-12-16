@@ -30,11 +30,11 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    const revealElements = document.querySelectorAll('.reveal');
-
     const handleScroll = () => {
+      const revealElements = document.querySelectorAll('.reveal');
+      const windowHeight = window.innerHeight;
+
       revealElements.forEach((element) => {
-        const windowHeight = window.innerHeight;
         const elementTop = element.getBoundingClientRect().top;
 
         if (elementTop < windowHeight - 80) {
@@ -49,7 +49,7 @@ const App = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [user]);
 
   const handleLogout = () => {
     setStoredToken(null);
