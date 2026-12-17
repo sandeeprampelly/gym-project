@@ -22,6 +22,8 @@ gym-project/
 │   ├── auth.js        # Password hashing (scrypt) & token signing/verification
 │   ├── server.js      # Express server & API routes
 │   └── storage.js     # MongoDB models + local JSON fallback store
+├── api/
+│   └── [...path].js   # Vercel serverless API entry point
 ├── src/
 │   ├── components/
 │   │   ├── BodyBuilding.jsx
@@ -36,12 +38,13 @@ gym-project/
 │   ├── Data/Data.js   # Programs, trainers, muscle splits & goal presets
 │   ├── api.js         # Frontend fetch wrapper & token storage
 │   └── App.jsx
-└── vite.config.js     # Proxies /api requests to localhost:3001
+├── vite.config.js     # Proxies /api requests to localhost:3001
+└── vercel.json        # Vercel build and SPA routing configuration
 ```
 
 ## Getting Started
 
-Make sure you have **Node.js** installed. Having **MongoDB** running locally at `mongodb://localhost:27017` is recommended, though the backend will automatically fall back to saving data in `Backend/data/store.json` if MongoDB isn't reachable.
+Make sure you have **Node.js** installed. Having **MongoDB** running locally at `mongodb://localhost:27017` is recommended, though the backend will automatically fall back to saving data in `Backend/data/store.json` if MongoDB isn't reachable during local development.
 
 1. **Install dependencies**
 
@@ -49,13 +52,14 @@ Make sure you have **Node.js** installed. Having **MongoDB** running locally at 
    npm install
    ```
 
-2. **Configure environment variables (optional)**
+2. **Configure environment variables (optional for local development)**
 
    Copy `.env.example` to `.env` if you want to customize the port or MongoDB connection string:
 
    ```env
    MONGODB_URI=mongodb://localhost:27017/ironfit
    PORT=3001
+   AUTH_SECRET=replace-with-a-long-random-secret
    ```
 
 3. **Start the backend API**
@@ -70,7 +74,7 @@ Make sure you have **Node.js** installed. Having **MongoDB** running locally at 
    npm run dev
    ```
 
-   Open `http://localhost:5173/gym-project/` in your browser. Vite automatically forwards `/api` requests to the backend on port `3001`.
+   Open `http://localhost:5173/` in your browser. Vite automatically forwards `/api` requests to the backend on port `3001`.
 
 ## API Endpoints
 
@@ -90,3 +94,14 @@ Make sure you have **Node.js** installed. Having **MongoDB** running locally at 
 - `npm run dev:api` — Start the Express backend server
 - `npm run build` — Build the production frontend into `dist/`
 - `npm run lint` — Run `oxlint` checks
+
+## Deploying to Vercel
+
+Import this project directory (`React/gym-project`) into Vercel. Vercel uses `vercel.json` to build the Vite frontend from `dist/`, serve the Express API from `api/[...path].js`, and route frontend paths back to the single-page app.
+
+Configure these environment variables in the Vercel project settings for every deployment environment:
+
+- `MONGODB_URI` — A MongoDB connection string for a hosted database, such as MongoDB Atlas. Local JSON file storage is disabled on Vercel because serverless files are not persistent.
+- `AUTH_SECRET` — A long, randomly generated secret used to sign login tokens. Do not use the example value in production.
+
+After setting the variables, redeploy. The API returns a configuration error if either variable is missing and does not silently switch to temporary local storage.

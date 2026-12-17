@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import { pathToFileURL } from 'node:url';
 import {
   createAuthToken,
   hashPassword,
@@ -18,7 +19,7 @@ import {
   updateUserFitnessProfile,
 } from './storage.js';
 
-const app = express();
+export const app = express();
 const PORT = Number(process.env.PORT) || 3001;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ironfit';
 
@@ -224,8 +225,16 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-initStorage(MONGODB_URI).then((mode) => {
+export async function startServer() {
+  const mode = await initStorage(MONGODB_URI);
   app.listen(PORT, () => {
     console.log(`IronFit Elite API running on http://localhost:${PORT} (storage: ${mode})`);
   });
-});
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  startServer().catch((error) => {
+    console.error('Unable to start IronFit Elite API:', error);
+    process.exitCode = 1;
+  });
+}

@@ -78,15 +78,21 @@ async function writeLocalStore(data) {
   await fs.writeFile(LOCAL_STORE_PATH, JSON.stringify(data, null, 2), 'utf8');
 }
 
-export async function initStorage(mongoUri) {
+export async function initStorage(mongoUri, { allowLocalFallback = true } = {}) {
   if (mongoUri) {
     try {
       await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 2500 });
       storageMode = 'mongodb';
       return storageMode;
     } catch (error) {
+      if (!allowLocalFallback) {
+        throw error;
+      }
       console.warn(`MongoDB unavailable (${error.message}). Using local JSON store at ${LOCAL_STORE_PATH}.`);
     }
+  }
+  if (!allowLocalFallback) {
+    throw new Error('MONGODB_URI is required when local file storage is unavailable.');
   }
   await ensureLocalStore();
   storageMode = 'local-file';
